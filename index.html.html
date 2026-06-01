@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Do You Think I Care?</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#ffd6e3;
+  font-family:Arial, sans-serif;
+  overflow:hidden;
+}
+
+.emoji{
+  position:absolute;
+  font-size:28px;
+  animation:float 9s linear infinite;
+  opacity:.8;
+}
+
+@keyframes float{
+  from{transform:translateY(110vh)}
+  to{transform:translateY(-120vh)}
+}
+
+.card{
+  width:340px;
+  min-height:430px;
+  background:#ffe7ef;
+  border-radius:28px;
+  padding:28px;
+  text-align:center;
+  box-shadow:0 12px 30px rgba(0,0,0,.2);
+  border:3px solid #ff7d95;
+  z-index:2;
+}
+
+h1{font-size:55px;margin:10px}
+h2{color:#e94d6a;font-size:25px}
+p{color:#8b5d66;font-weight:bold}
+
+button{
+  border:none;
+  padding:13px 30px;
+  border-radius:25px;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:10px;
+  background:#ff4f63;
+  color:white;
+  box-shadow:0 5px 0 #d83d50;
+}
+
+button:active{
+  transform:translateY(4px);
+  box-shadow:none;
+}
+
+.noBtn{background:#df5c70}
+.yesBtn{position:relative}
+
+.page{display:none}
+.active{display:block}
+
+.resultBox{
+  margin-top:20px;
+  background:white;
+  border:2px solid #ff7d95;
+  padding:18px;
+  border-radius:20px;
+  color:#e94d6a;
+  font-weight:bold;
+}
+
+.meterBox{
+  margin:25px auto;
+  width:85px;
+  height:230px;
+  border-radius:50px;
+  background:linear-gradient(to top,#ff2e2e 0%,#ff9e00 45%,#24d66b 100%);
+  border:3px solid #ff7d95;
+  position:relative;
+}
+
+.knob{
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  background:white;
+  position:absolute;
+  left:12px;
+  top:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
+  transition:.3s;
+}
+
+.range{
+  width:230px;
+  margin-top:20px;
+}
+
+.green{color:#12a952}
+.red{color:#e63232}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div id="page1" class="page active">
+    <h1>🙄</h1>
+    <h2>You think imma read all that?</h2>
+    <p>Your EX girlfriend doesn't care 😌</p>
+    <button onclick="goPage('page2')">Start</button>
+  </div>
+
+  <div id="page2" class="page">
+    <h2>Do you think I'm gonna read all that?</h2>
+    <button class="yesBtn" id="yesBtn">Yes</button>
+    <button class="noBtn" onclick="correctAnswer()">No</button>
+    <div id="answer"></div>
+  </div>
+
+  <div id="page3" class="page">
+    <h2>How much do you think I care?</h2>
+    <p class="green">I care sooooo much 💚</p>
+
+    <div class="meterBox">
+      <div class="knob" id="knob">😌</div>
+    </div>
+
+    <p class="red">Don't care at all ❤️</p>
+
+    <input class="range" id="range" type="range" min="0" max="100" value="90">
+    <br>
+    <button id="lockBtn" onclick="checkMeter()">move it first</button>
+    <div id="meterResult"></div>
+  </div>
+
+  <div id="page4" class="page">
+    <h2>Can you PLEASE stop texting me?</h2>
+    <button onclick="finalYes()">Yes</button>
+    <button class="noBtn" onclick="finalNo()">No</button>
+    <div id="finalAnswer"></div>
+  </div>
+
+  <div id="page5" class="page">
+    <h1>🙏</h1>
+    <h2>THANK GOD</h2>
+    <p>Now بايي😭😂</p>
+  </div>
+
+</div>
+
+<script>
+function goPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+const yesBtn = document.getElementById("yesBtn");
+
+yesBtn.addEventListener("mouseover", moveYes);
+yesBtn.addEventListener("click", moveYes);
+
+function moveYes(){
+  let x = Math.random() * 180 - 90;
+  let y = Math.random() * 140 - 70;
+  yesBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function correctAnswer(){
+  document.getElementById("answer").innerHTML =
+  `<div class="resultBox">You're right! You're wasting your time 😌<br><br>
+  <button onclick="goPage('page3')">Next</button></div>`;
+}
+
+const range = document.getElementById("range");
+const knob = document.getElementById("knob");
+const lockBtn = document.getElementById("lockBtn");
+
+range.addEventListener("input", ()=>{
+  let value = range.value;
+  let top = 170 - (value * 1.5);
+  knob.style.top = top + "px";
+
+  if(value < 35){
+    lockBtn.innerText = "lock it in";
+    lockBtn.style.opacity = "1";
+  }else{
+    lockBtn.innerText = "move it first";
+    lockBtn.style.opacity = ".5";
+  }
+});
+
+function checkMeter(){
+  if(range.value < 35){
+    document.getElementById("meterResult").innerHTML =
+    `<div class="resultBox">DING DING DING! ✅<br>Finally you got it.<br><br>
+    <button onclick="goPage('page4')">Next</button></div>`;
+  }else{
+    document.getElementById("meterResult").innerHTML =
+    `<div class="resultBox">No babe, lower it 😭</div>`;
+  }
+}
+
+function finalYes(){
+  goPage("page5");
+}
+
+function finalNo(){
+  document.getElementById("finalAnswer").innerHTML =
+  `<div class="resultBox">Wrong answer. Try again 😐</div>`;
+}
+
+for(let i=0;i<30;i++){
+  let emoji=document.createElement("div");
+  emoji.className="emoji";
+  emoji.innerHTML="🙄";
+  emoji.style.left=Math.random()*100+"vw";
+  emoji.style.animationDuration=(5+Math.random()*8)+"s";
+  emoji.style.fontSize=(18+Math.random()*25)+"px";
+  document.body.appendChild(emoji);
+}
+</script>
+
+</body>
+</html>
